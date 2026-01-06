@@ -1,0 +1,1393 @@
+{
+  "type": "workflow_collections",
+  "data": [
+    {
+      "uuid": "3451dc43-bc4b-45bf-a043-82630c889354",
+      "@type": "WorkflowCollection",
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "uuid": "e546fa88-3572-4c72-958a-027e67970c24",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "25b5af47-d947-4f93-a779-edbaad4ca45c",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "1a3f03be-696d-45fa-bda1-d9880f613759",
+              "@type": "WorkflowStep",
+              "name": "Create IPList",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "name": "",
+                  "ip_list": "",
+                  "comment": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "create_iplist",
+                "operationTitle": "Create IPList"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Create a new IPList object in the Forcepoint SMC server using the specified name, addresses, and comment.",
+          "name": "Create IPList",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/25b5af47-d947-4f93-a779-edbaad4ca45c",
+          "routes": [
+            {
+              "uuid": "dd0e9956-5195-402a-b085-cb8258629e3c",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Create IPList",
+              "sourceStep": "/api/3/workflow_steps/25b5af47-d947-4f93-a779-edbaad4ca45c",
+              "targetStep": "/api/3/workflow_steps/1a3f03be-696d-45fa-bda1-d9880f613759"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "871f1563-b3ef-4e0e-9856-1b0e86acbbf6",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "4595404c-959e-43a8-89c8-629885921f04",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "17dd772a-0894-42a6-a7ce-8e82574f37ad",
+              "@type": "WorkflowStep",
+              "name": "Get All IPList",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "name": "",
+                  "limit": 50,
+                  "all_results": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "get_all_iplist",
+                "operationTitle": "Get All IPList"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Retrieve IPLists from the Forcepoint SMC server, optionally filtered by name or limited by the number of results.",
+          "name": "Get All IPList",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/4595404c-959e-43a8-89c8-629885921f04",
+          "routes": [
+            {
+              "uuid": "6c04e6bf-4da1-431f-955b-7d6e20248ea1",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Get All IPList",
+              "sourceStep": "/api/3/workflow_steps/4595404c-959e-43a8-89c8-629885921f04",
+              "targetStep": "/api/3/workflow_steps/17dd772a-0894-42a6-a7ce-8e82574f37ad"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "ccc5e3b2-ec9f-43d1-b107-cc9584638bd5",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "c3325d5c-4276-4759-b49b-16a37432d458",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "c6725d60-aaec-41f6-958f-dc693608eb8d",
+              "@type": "WorkflowStep",
+              "name": "Update IPList",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "name": "",
+                  "ip_list": "",
+                  "is_override": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "update_iplist",
+                "operationTitle": "Update IPList"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Update an existing IPList in the Forcepoint SMC server with new addresses or modify its settings.",
+          "name": "Update IPList",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/c3325d5c-4276-4759-b49b-16a37432d458",
+          "routes": [
+            {
+              "uuid": "f24ca009-152a-4100-a026-8d17f9c42b63",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Update IPList",
+              "sourceStep": "/api/3/workflow_steps/c3325d5c-4276-4759-b49b-16a37432d458",
+              "targetStep": "/api/3/workflow_steps/c6725d60-aaec-41f6-958f-dc693608eb8d"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "52f7a64f-451c-44b9-a182-99ce0627b1d6",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "1bfc7941-e401-43de-915a-26ceedcdcf52",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "d84beaa8-e563-44e6-aa27-bc5cfb357cd1",
+              "@type": "WorkflowStep",
+              "name": "Delete IPList",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "name": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "delete_iplist",
+                "operationTitle": "Delete IPList"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Delete an existing IPList from the Forcepoint SMC server using its name.",
+          "name": "Delete IPList",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/1bfc7941-e401-43de-915a-26ceedcdcf52",
+          "routes": [
+            {
+              "uuid": "49fcddbf-552e-4086-a7bf-3f7679af46d0",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Delete IPList",
+              "sourceStep": "/api/3/workflow_steps/1bfc7941-e401-43de-915a-26ceedcdcf52",
+              "targetStep": "/api/3/workflow_steps/d84beaa8-e563-44e6-aa27-bc5cfb357cd1"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "e97c6e4b-3abb-4fed-a682-044993ca97ee",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "64fc140d-fc57-4ca8-86df-afbc5f215276",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "c2070024-590d-41bb-b589-5a95391bbe8d",
+              "@type": "WorkflowStep",
+              "name": "Create Host",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "host_name": "",
+                  "ipv4_address": "",
+                  "ipv6_address": "",
+                  "secondary_addresses": "",
+                  "comment": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "create_host",
+                "operationTitle": "Create Host"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Create a new host in the Forcepoint SMC server by specifying its name, IP addresses, and comment.",
+          "name": "Create Host",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/64fc140d-fc57-4ca8-86df-afbc5f215276",
+          "routes": [
+            {
+              "uuid": "a31fc134-3afc-487d-8d7f-204ef95db548",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Create Host",
+              "sourceStep": "/api/3/workflow_steps/64fc140d-fc57-4ca8-86df-afbc5f215276",
+              "targetStep": "/api/3/workflow_steps/c2070024-590d-41bb-b589-5a95391bbe8d"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "4a969ecd-5cae-45ea-9218-43831d495aa7",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "98fb56f0-deb6-4b87-aa3d-0e46ce967552",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "ee52bd42-3371-4081-9923-e7a9876525d5",
+              "@type": "WorkflowStep",
+              "name": "Get All Hosts",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "host_name": "",
+                  "limit": 50,
+                  "all_results": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "get_all_hosts",
+                "operationTitle": "Get All Hosts"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Retrieve hosts from the Forcepoint SMC server, optionally filtered by name or limited in number.",
+          "name": "Get All Hosts",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/98fb56f0-deb6-4b87-aa3d-0e46ce967552",
+          "routes": [
+            {
+              "uuid": "0d06180f-093c-4196-969f-327225bb432c",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Get All Hosts",
+              "sourceStep": "/api/3/workflow_steps/98fb56f0-deb6-4b87-aa3d-0e46ce967552",
+              "targetStep": "/api/3/workflow_steps/ee52bd42-3371-4081-9923-e7a9876525d5"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "be63201b-f02f-4d16-bdd7-dca2d6185b29",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "9821d7b1-0eae-4b56-875d-5bee0b711a41",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "e85beb3b-a569-4248-97ab-aca629f45d27",
+              "@type": "WorkflowStep",
+              "name": "Update Host",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "host_name": "",
+                  "address": "",
+                  "ipv6_address": "",
+                  "secondary_addresses": "",
+                  "comment": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "update_host",
+                "operationTitle": "Update Host"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Update an existing host in the Forcepoint SMC server with new IP addresses, secondary addresses, or comments.",
+          "name": "Update Host",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/9821d7b1-0eae-4b56-875d-5bee0b711a41",
+          "routes": [
+            {
+              "uuid": "e1e98672-0508-481f-b8a9-a524eacf5d31",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Update Host",
+              "sourceStep": "/api/3/workflow_steps/9821d7b1-0eae-4b56-875d-5bee0b711a41",
+              "targetStep": "/api/3/workflow_steps/e85beb3b-a569-4248-97ab-aca629f45d27"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "65f39861-0b19-49de-ac03-f70d9b88f8e8",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "73646586-a9be-4e62-a305-bb1773d13fd8",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "9529b551-4dbb-4e3c-a211-615526f65319",
+              "@type": "WorkflowStep",
+              "name": "Delete Host",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "host_name": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "delete_host",
+                "operationTitle": "Delete Host"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Delete an existing host from the Forcepoint SMC server using its name.",
+          "name": "Delete Host",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/73646586-a9be-4e62-a305-bb1773d13fd8",
+          "routes": [
+            {
+              "uuid": "f39b3a48-4937-4cde-bbcd-bcb20532d4e4",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Delete Host",
+              "sourceStep": "/api/3/workflow_steps/73646586-a9be-4e62-a305-bb1773d13fd8",
+              "targetStep": "/api/3/workflow_steps/9529b551-4dbb-4e3c-a211-615526f65319"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "b6dc27b8-0653-4375-9bac-b6ab8601076b",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "7444dc38-756b-4c27-badd-c3eec9a4b4fa",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "0ab7e74f-6e71-4949-8e65-6a394fefd566",
+              "@type": "WorkflowStep",
+              "name": "Create Domain",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "domain_name": "",
+                  "comment": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "create_domain",
+                "operationTitle": "Create Domain"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Create a new domain in the Forcepoint SMC server by specifying its name and an comment.",
+          "name": "Create Domain",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/7444dc38-756b-4c27-badd-c3eec9a4b4fa",
+          "routes": [
+            {
+              "uuid": "191bf7fc-803f-47c5-9ee5-99f8d5b1d676",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Create Domain",
+              "sourceStep": "/api/3/workflow_steps/7444dc38-756b-4c27-badd-c3eec9a4b4fa",
+              "targetStep": "/api/3/workflow_steps/0ab7e74f-6e71-4949-8e65-6a394fefd566"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "4809fda2-6906-48a6-a6eb-a09447202ab0",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "8cf2c107-1c52-4e99-bd26-adaaa7546cd1",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "e703fe44-d58b-437d-862a-43b7452d354f",
+              "@type": "WorkflowStep",
+              "name": "Get All Domains",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "domain_name": "",
+                  "limit": 50,
+                  "all_results": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "get_all_domains",
+                "operationTitle": "Get All Domains"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Retrieve domains from the Forcepoint SMC server, optionally filtered by name or limited in number.",
+          "name": "Get All Domains",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/8cf2c107-1c52-4e99-bd26-adaaa7546cd1",
+          "routes": [
+            {
+              "uuid": "996419be-3869-40d4-86bc-afaac9380ac2",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Get All Domains",
+              "sourceStep": "/api/3/workflow_steps/8cf2c107-1c52-4e99-bd26-adaaa7546cd1",
+              "targetStep": "/api/3/workflow_steps/e703fe44-d58b-437d-862a-43b7452d354f"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "dc37fd8f-994d-41c5-b732-477310691bad",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "b68e7d76-1578-4601-865a-ed7a5f2bd59c",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "7c8e12cc-4e53-44f5-89d2-24a21281e0b0",
+              "@type": "WorkflowStep",
+              "name": "Delete Domain",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "domain_name": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "delete_domain",
+                "operationTitle": "Delete Domain"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Delete an existing domain from the Forcepoint SMC server using its name.",
+          "name": "Delete Domain",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/b68e7d76-1578-4601-865a-ed7a5f2bd59c",
+          "routes": [
+            {
+              "uuid": "5c3448ac-2333-402c-84d9-9d76760f2417",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Delete Domain",
+              "sourceStep": "/api/3/workflow_steps/b68e7d76-1578-4601-865a-ed7a5f2bd59c",
+              "targetStep": "/api/3/workflow_steps/7c8e12cc-4e53-44f5-89d2-24a21281e0b0"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "ad423649-6ea8-44b8-ae68-3f082b87a945",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "7240cd6d-6b67-4b4f-8a5d-ffdd9329b60f",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "936bda9d-04b4-49db-9462-d3ddf2289bb9",
+              "@type": "WorkflowStep",
+              "name": "Create Firewall Policy",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "name": "",
+                  "template": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "create_firewall_policy",
+                "operationTitle": "Create Firewall Policy"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Create a new firewall policy in the Forcepoint SMC server by specifying its name and an template.",
+          "name": "Create Firewall Policy",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/7240cd6d-6b67-4b4f-8a5d-ffdd9329b60f",
+          "routes": [
+            {
+              "uuid": "91ea9ad6-6ad7-40aa-9d1b-7d34e7bce021",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Create Firewall Policy",
+              "sourceStep": "/api/3/workflow_steps/7240cd6d-6b67-4b4f-8a5d-ffdd9329b60f",
+              "targetStep": "/api/3/workflow_steps/936bda9d-04b4-49db-9462-d3ddf2289bb9"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "0bf5f8f5-e19b-40c7-8151-c95e2d26572e",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "eea59b61-669a-4726-ba43-a740a7b2a412",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "63c3636d-b145-486f-b31d-1d200b07f779",
+              "@type": "WorkflowStep",
+              "name": "Get All Policy Template",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "limit": 50,
+                  "all_results": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "get_all_policy_template",
+                "operationTitle": "Get All Policy Template"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Retrieve firewall policy templates from the Forcepoint SMC server, optionally limited in number.",
+          "name": "Get All Policy Template",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/eea59b61-669a-4726-ba43-a740a7b2a412",
+          "routes": [
+            {
+              "uuid": "9bbf884f-270f-4b2f-8c56-554f6ba59024",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Get All Policy Template",
+              "sourceStep": "/api/3/workflow_steps/eea59b61-669a-4726-ba43-a740a7b2a412",
+              "targetStep": "/api/3/workflow_steps/63c3636d-b145-486f-b31d-1d200b07f779"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "99757706-0e2b-4a32-859a-e1ae12b70344",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "146ec280-1f1f-47bc-8d9b-910c35af8e6d",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "6316cc5e-49f5-4a6c-b02a-acba516a482b",
+              "@type": "WorkflowStep",
+              "name": "Get All Firewall Policy",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "limit": 50,
+                  "all_results": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "get_all_firewall_policy",
+                "operationTitle": "Get All Firewall Policy"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Retrieve all firewall policies from the Forcepoint SMC server, optionally limited in number.",
+          "name": "Get All Firewall Policy",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/146ec280-1f1f-47bc-8d9b-910c35af8e6d",
+          "routes": [
+            {
+              "uuid": "eeafaf0e-027e-466b-9549-24ddb3b91c7f",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Get All Firewall Policy",
+              "sourceStep": "/api/3/workflow_steps/146ec280-1f1f-47bc-8d9b-910c35af8e6d",
+              "targetStep": "/api/3/workflow_steps/6316cc5e-49f5-4a6c-b02a-acba516a482b"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "ff27523a-787a-4fd4-8632-ccc7b3b9d8cc",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "54f35201-bd80-4f30-8b1c-7d3076f1a591",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "fc95c8d9-2956-4214-91c7-ebe5ad7054b5",
+              "@type": "WorkflowStep",
+              "name": "Delete Firewall Policy",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "policy_name": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "delete_firewall_policy",
+                "operationTitle": "Delete Firewall Policy"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Delete an existing firewall policy from the Forcepoint SMC server using its name.",
+          "name": "Delete Firewall Policy",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/54f35201-bd80-4f30-8b1c-7d3076f1a591",
+          "routes": [
+            {
+              "uuid": "5723b80f-d435-47f9-8314-563de9325f79",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Delete Firewall Policy",
+              "sourceStep": "/api/3/workflow_steps/54f35201-bd80-4f30-8b1c-7d3076f1a591",
+              "targetStep": "/api/3/workflow_steps/fc95c8d9-2956-4214-91c7-ebe5ad7054b5"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "b88715d4-4dfa-4010-a286-033daf6a2f45",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "7e293313-364a-45dc-803f-b6266fe0e20f",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "9fc532fe-70ec-4528-8cd9-46b2f313b93d",
+              "@type": "WorkflowStep",
+              "name": "Create Rule",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "policy_name": "",
+                  "rule_name": "",
+                  "ip_version": "",
+                  "source_ip_list": "",
+                  "source_host": "",
+                  "source_domain": "",
+                  "destination_ip_list": "",
+                  "destination_host": "",
+                  "destination_domain": "",
+                  "action": "",
+                  "comment": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "create_rule",
+                "operationTitle": "Create Rule"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Create a new firewall rule under a specified firewall policy in the Forcepoint SMC server.",
+          "name": "Create Rule",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/7e293313-364a-45dc-803f-b6266fe0e20f",
+          "routes": [
+            {
+              "uuid": "8f98cd96-492d-47cf-94b9-32acaa86ded9",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Create Rule",
+              "sourceStep": "/api/3/workflow_steps/7e293313-364a-45dc-803f-b6266fe0e20f",
+              "targetStep": "/api/3/workflow_steps/9fc532fe-70ec-4528-8cd9-46b2f313b93d"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "58f84aa0-9c24-4507-ba98-d6085940bfad",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "bba38477-4e2a-4f04-bceb-2b305d3123f9",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "7383e029-e071-43e5-b71b-313f7b42de84",
+              "@type": "WorkflowStep",
+              "name": "Get All Rules",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "policy_name": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "get_all_rules",
+                "operationTitle": "Get All Rules"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Retrieve all firewall rules under a specified firewall policy from the Forcepoint SMC server.",
+          "name": "Get All Rules",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/bba38477-4e2a-4f04-bceb-2b305d3123f9",
+          "routes": [
+            {
+              "uuid": "3d5e6043-9e9f-4e13-9a4c-97d9f6639986",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Get All Rules",
+              "sourceStep": "/api/3/workflow_steps/bba38477-4e2a-4f04-bceb-2b305d3123f9",
+              "targetStep": "/api/3/workflow_steps/7383e029-e071-43e5-b71b-313f7b42de84"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "caed91ad-bad2-4fac-bb67-cc03d0667601",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "861da11b-ab21-4f3c-ad79-551ecdce7058",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "073ed33c-e12f-4256-b45b-ef3c07d06d98",
+              "@type": "WorkflowStep",
+              "name": "Update Rule",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "policy_name": "",
+                  "rule_name": "",
+                  "ip_version": "",
+                  "is_override": "",
+                  "source_ip_list": "",
+                  "source_host": "",
+                  "source_domain": "",
+                  "destination_ip_list": "",
+                  "destination_host": "",
+                  "destination_domain": "",
+                  "action": "",
+                  "comment": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "update_rule",
+                "operationTitle": "Update Rule"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Update an existing firewall rule under a specified firewall policy in the Forcepoint SMC server. You can modify attributes like source/destination, action, IP version, and comments.",
+          "name": "Update Rule",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/861da11b-ab21-4f3c-ad79-551ecdce7058",
+          "routes": [
+            {
+              "uuid": "f67550e6-9bdf-4c5f-812f-f96309c3c315",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Update Rule",
+              "sourceStep": "/api/3/workflow_steps/861da11b-ab21-4f3c-ad79-551ecdce7058",
+              "targetStep": "/api/3/workflow_steps/073ed33c-e12f-4256-b45b-ef3c07d06d98"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "6425846c-21e1-45b4-a702-f346ab3e04de",
+          "collection": "/api/3/workflow_collections/3451dc43-bc4b-45bf-a043-82630c889354",
+          "steps": [
+            {
+              "uuid": "613bd0a9-0c84-4960-9edd-e8f4fba8fd7c",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "42d2f969-4f6f-4089-bea1-81633c335c7f",
+              "@type": "WorkflowStep",
+              "name": "Delete Rule",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Forcepoint NGFW SMC",
+                "config": "",
+                "params": {
+                  "policy_name": "",
+                  "rule_name": "",
+                  "ip_version": ""
+                },
+                "version": "1.0.0",
+                "connector": "forcepoint-ngfw-smc",
+                "operation": "delete_rule",
+                "operationTitle": "Delete Rule"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Delete an existing firewall rule under a specified firewall policy from the Forcepoint SMC server.",
+          "name": "Delete Rule",
+          "tag": "#Forcepoint NGFW SMC",
+          "recordTags": [
+            "Forcepoint",
+            "forcepoint-ngfw-smc"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/613bd0a9-0c84-4960-9edd-e8f4fba8fd7c",
+          "routes": [
+            {
+              "uuid": "3d0c0c8d-6e86-4e13-a1bf-0ae030aaf79c",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Delete Rule",
+              "sourceStep": "/api/3/workflow_steps/613bd0a9-0c84-4960-9edd-e8f4fba8fd7c",
+              "targetStep": "/api/3/workflow_steps/42d2f969-4f6f-4089-bea1-81633c335c7f"
+            }
+          ]
+        }
+      ],
+      "name": "Sample - Forcepoint NGFW SMC - 1.0.0",
+      "description": "Forcepoint Security Management Center (SMC) is the centralized management component of the Forcepoint Next-Generation Firewall (NGFW) solution. It provides a single unified interface to configure, monitor, and control all Forcepoint NGFW devices across an organization \u2014 physical, virtual, or cloud \u2014 from one central platform.",
+      "visible": true,
+      "recordTags": [
+        "Forcepoint",
+        "forcepoint-ngfw-smc"
+      ]
+    }
+  ]
+}

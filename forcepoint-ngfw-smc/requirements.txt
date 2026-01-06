@@ -1,0 +1,2 @@
+fp-ngfw-smc-python == 1.0.31
+websocket-client
