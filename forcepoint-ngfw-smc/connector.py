@@ -1,7 +1,7 @@
 """
 Copyright start
 MIT License
-Copyright (c) 2025 Fortinet Inc
+Copyright (c) 2026 Fortinet Inc
 Copyright end
 """
 
@@ -14,7 +14,7 @@ logger = get_logger('forcepoint-ngfw-smc')
 class Forcepoint(Connector):
     def execute(self, config, operation, operation_params, **kwargs):
         try:
-            operation = operations.get(operation)[0]
+            operation = operations.get(operation)
             return operation(config, operation_params)
         except Exception as err:
             logger.exception("An exception occurred [{}]".format(err))

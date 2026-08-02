@@ -1,7 +1,7 @@
 """
 Copyright start
 MIT License
-Copyright (c) 2025 Fortinet Inc
+Copyright (c) 2026 Fortinet Inc
 Copyright end
 """
 
@@ -18,8 +18,10 @@ class Forcepoint:
     def __init__(self, config):
         server_url = config.get('server_url')
         self.base_url = server_url.strip('/')
-        if not self.base_url.startswith('https://'):
-            self.base_url = f'https://{self.base_url}'
+        if not self.base_url.startswith('https://') and not self.base_url.startswith('http://'):
+            self.base_url = 'https://{0}'.format(self.base_url)
+        else:
+            self.base_url = self.base_url
         self.api_key = config.get('api_key')
         self.api_version = config.get('api_version')
         self.verify_ssl = config.get('verify_ssl')
@@ -43,6 +45,7 @@ def normalize_list(value):
         return [ip.strip() for ip in value.split(",") if ip.strip()]
     if isinstance(value, list):
         return [str(ip).strip() for ip in value if str(ip).strip()]
+    return []
 
 
 def check_payload(payload):
@@ -52,7 +55,7 @@ def check_payload(payload):
             nested = check_payload(value)
             if len(nested.keys()) > 0:
                 updated_payload[key] = nested
-        elif value != '' and value is not None:
+        elif value is not None and value != '':
             updated_payload[key] = value
     return updated_payload
 
@@ -107,7 +110,7 @@ def get_all_iplist(config, params):
         fp.login()
 
         iplist_name = params.get("name", "")
-        limit = params.get("limit")
+        limit = params.get("limit", 100)
         all_results = params.get("all_results", False)
         if iplist_name:
             ip_lists = list(IPList.objects.filter(name=iplist_name, exact_match=True))
@@ -164,8 +167,8 @@ def delete_iplist(config, params):
 
         try:
             IPList(iplist_name).delete()
-        except:
-            return ConnectorError(f"IP List {iplist_name} was not found.")
+        except Exception as err:
+            raise ConnectorError(f"IP List {iplist_name} was not found.")
 
         return {"result": f"IP List {iplist_name} was deleted successfully."}
 
@@ -207,7 +210,7 @@ def create_host(config, params):
         comment = params.get("comment", "")
 
         if ipv4_address and ipv6_address:
-            return ConnectorError("Both address and ipv6_address were provided, choose just one.")
+            raise ConnectorError("Both address and ipv6_address were provided, choose just one.")
 
         host = Host.create(name=host_name, address=ipv4_address, ipv6_address=ipv6_address,
                            secondary=secondary_addresses,
@@ -238,7 +241,7 @@ def get_all_hosts(config, params):
         fp.login()
 
         host_name = params.get("host_name", "")
-        limit = params.get("limit")
+        limit = params.get("limit", 100)
         all_results = params.get("all_results", False)
 
         if host_name:
@@ -317,8 +320,8 @@ def delete_host(config, params):
         host_name = params.get("host_name")
         try:
             Host(host_name).delete()
-        except:
-            return ConnectorError(f"Host {host_name} was not found.")
+        except Exception as err:
+            raise ConnectorError(f"Host {host_name} was not found.")
 
         return {"result": f"Host {host_name} was deleted successfully."}
 
@@ -334,13 +337,14 @@ def delete_host(config, params):
 def create_domain(config, params):
     fp = None
     try:
+        domain_name_entry = []
         fp = Forcepoint(config)
         fp.login()
 
         domain_name = params.get("domain_name")
         comment = params.get("comment", "")
 
-        domain = DomainName.create(name=domain_name, domain_name_entry=[], comment=comment)
+        domain = DomainName.create(name=domain_name, domain_name_entry=domain_name_entry, comment=comment)
         return {"name": domain.name, "comment": domain.comment}
 
     except Exception as err:
@@ -360,7 +364,7 @@ def get_all_domains(config, params):
         fp.login()
 
         domain_name = params.get("domain_name", "")
-        limit = params.get("limit")
+        limit = params.get("limit", 100)
         all_results = params.get("all_results", False)
 
         if domain_name:
@@ -392,7 +396,7 @@ def delete_domain(config, params):
         domain_name = params.get("domain_name")
         try:
             DomainName(domain_name).delete()
-        except:
+        except Exception as err:
             raise ConnectorError(f"Domain {domain_name} was not found.")
 
         return {"result": f"Domain {domain_name} was deleted successfully."}
@@ -434,7 +438,7 @@ def get_all_policy_template(config, params):
         fp = Forcepoint(config)
         fp.login()
 
-        limit = params.get("limit")
+        limit = params.get("limit", 100)
         all_results = params.get("all_results", False)
 
         policy_templates = []
@@ -464,7 +468,7 @@ def get_all_firewall_policy(config, params):
         fp = Forcepoint(config)
         fp.login()
 
-        limit = params.get("limit")
+        limit = params.get("limit", 100)
         all_results = params.get("all_results", False)
 
         if all_results:
@@ -494,7 +498,7 @@ def delete_firewall_policy(config, params):
         policy_name = params.get("policy_name")
         try:
             FirewallPolicy(policy_name).delete()
-        except:
+        except Exception as err:
             raise ConnectorError(f"Firewall policy {policy_name} was not found.")
 
         return {"result": f"Domain {policy_name} was deleted successfully."}
@@ -544,6 +548,8 @@ def create_rule(config, params):
         if not any([source_ip_list, source_host, source_domain, dest_ip_list, dest_host, dest_domain]):
             raise ConnectorError("No sources or destinations were provided, provide at least one.")
 
+        if not list(FirewallPolicy.objects.filter(name=policy_name, exact_match=True)):
+            raise ConnectorError(f"Firewall policy {policy_name} was not found.")
         firewall_policy = FirewallPolicy(policy_name)
         sources = handle_rule_entities(source_ip_list, source_host, source_domain)
         destinations = handle_rule_entities(dest_ip_list, dest_host, dest_domain)
@@ -604,6 +610,9 @@ def get_all_rules(config, params):
         fp.login()
 
         policy_name = params.get("policy_name", "")
+
+        if not list(FirewallPolicy.objects.filter(name=policy_name, exact_match=True)):
+            raise ConnectorError(f"Firewall policy {policy_name} was not found.")
         policy = FirewallPolicy(policy_name)
 
         rules = []
@@ -659,6 +668,8 @@ def update_rule(config, params):
         action = params.get("action", "")
         comment = params.get("comment", "")
 
+        if not list(FirewallPolicy.objects.filter(name=policy_name, exact_match=True)):
+            raise ConnectorError(f"Firewall policy {policy_name} was not found.")
         policy = FirewallPolicy(policy_name)
         rule = get_rule_from_policy(policy, rule_name, ip_version, all_rules=False)
         sources = handle_rule_entities(source_ip_list, source_host, source_domain)
