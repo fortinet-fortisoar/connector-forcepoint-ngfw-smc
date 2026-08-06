@@ -1,0 +1,935 @@
+{
+  "name": "forcepoint-ngfw-smc",
+  "version": "1.0.0",
+  "label": "Forcepoint NGFW SMC",
+  "description": "Forcepoint Security Management Center (SMC) is the centralized management component of the Forcepoint Next-Generation Firewall (NGFW) solution. It provides a single unified interface to configure, monitor, and control all Forcepoint NGFW devices across an organization — physical, virtual, or cloud — from one central platform.",
+  "publisher": "Fortinet",
+  "contributor": "",
+  "cs_approved": false,
+  "cs_compatible": true,
+  "category": "Firewall and Network Protection",
+  "help_online": "https://github.com/fortinet-fortisoar/connector-forcepoint-ngfw-smc/blob/release/1.0.0/docs/readme.md",
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "ingestion_supported": false,
+  "configuration": {
+    "fields": [
+      {
+        "title": "Server URL",
+        "name": "server_url",
+        "description": "URL of the Forcepoint SMC server to which you will connect and perform automated operations.",
+        "type": "text",
+        "visible": true,
+        "editable": true,
+        "required": true,
+        "tooltip": "URL of the Forcepoint SMC server to which you will connect and perform automated operations."
+      },
+      {
+        "title": "API Key",
+        "description": "API Key of the Forcepoint SMC endpoint server to connect and perform the automated operations.",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "password",
+        "name": "api_key",
+        "tooltip": "API Key of the Forcepoint SMC endpoint server to connect and perform the automated operations."
+      },
+      {
+        "title": "API Version",
+        "description": "API Version of the Forcepoint SMC endpoint server to connect and perform the automated operations.",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "api_version",
+        "tooltip": "API Version of the Forcepoint SMC endpoint server to connect and perform the automated operations."
+      },
+      {
+        "title": "Verify SSL",
+        "description": "Specifies whether the SSL certificate for the server is to be verified or not. By default, this option is set as True.",
+        "name": "verify_ssl",
+        "type": "checkbox",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": true,
+        "tooltip": "Specifies whether the SSL certificate for the server is to be verified or not. By default, this option is set as True."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "title": "Create IPList",
+      "operation": "create_iplist",
+      "category": "investigation",
+      "annotation": "create_iplist",
+      "description": "Create a new IPList object in the Forcepoint SMC server using the specified name, addresses, and comment.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "IPList Name",
+          "description": "Specify a unique name for the IPList to be created on the Forcepoint SMC server.",
+          "name": "name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify a unique name for the IPList in the Forcepoint SMC server."
+        },
+        {
+          "title": "IPList Addresses",
+          "description": "Specify a comma-separated list of IP addresses to include in the IPList.",
+          "name": "ip_list",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the IP addresses, separated by commas, to add to the IPList."
+        },
+        {
+          "title": "Comment",
+          "description": "Specify an optional comment to describe the purpose or usage of the IPList.",
+          "name": "comment",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify an optional comment to describe the purpose or usage of the IPList."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Get All IPList",
+      "operation": "get_all_iplist",
+      "category": "investigation",
+      "annotation": "get_all_iplist",
+      "description": "Retrieve IPLists from the Forcepoint SMC server, optionally filtered by name or limited by the number of results.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "IPList Name",
+          "description": "Specify the name of the IPList to retrieve. If not provided, all IPLists are returned.",
+          "name": "name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the name of the IPList to retrieve. If not provided, all IPLists are returned."
+        },
+        {
+          "title": "Limit",
+          "description": "Specify the maximum number of IPLists to retrieve. By default, it set as 50.",
+          "name": "limit",
+          "type": "integer",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the maximum number of IPLists to retrieve. By default, it set as 50.",
+          "value": 50
+        },
+        {
+          "title": "Fetch All Results",
+          "description": "Enable this option to retrieve all available IPLists without applying a limit.",
+          "name": "all_results",
+          "type": "checkbox",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Enable this option to retrieve all available IPLists without applying a limit."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Update IPList",
+      "operation": "update_iplist",
+      "category": "investigation",
+      "annotation": "update_iplist",
+      "description": "Update an existing IPList in the Forcepoint SMC server with new addresses or modify its settings.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "IPList Name",
+          "description": "Specify the name of the IPList you want to update.",
+          "name": "name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the IPList you want to update."
+        },
+        {
+          "title": "IPList Addresses",
+          "description": "Specify a comma-separated list of IP addresses to add to or update in the IPList.",
+          "name": "ip_list",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify a comma-separated list of IP addresses to add to or update in the IPList."
+        },
+        {
+          "title": "Is Override",
+          "description": "Select this option to replace the existing IPList addresses with the new ones provided, instead of appending.",
+          "name": "is_override",
+          "type": "checkbox",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Select this option to replace the existing IPList addresses with the new ones provided, instead of appending."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Delete IPList",
+      "operation": "delete_iplist",
+      "category": "investigation",
+      "annotation": "delete_iplist",
+      "description": "Delete an existing IPList from the Forcepoint SMC server using its name.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "IPList Name",
+          "description": "Specify the name of the IPList you want to delete.",
+          "name": "name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the IPList you want to delete."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Create Host",
+      "operation": "create_host",
+      "category": "investigation",
+      "annotation": "create_host",
+      "description": "Create a new host in the Forcepoint SMC server by specifying its name, IP addresses, and comment.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Host Name",
+          "description": "Specify a unique name for the host to be created.",
+          "name": "host_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify a unique name for the host to be created."
+        },
+        {
+          "title": "IPV4 Address",
+          "description": "Specify the IPv4 address of the host. Either IPv4 or IPv6 must be specified.",
+          "name": "ipv4_address",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the IPv4 address of the host. Either IPv4 or IPv6 must be specified."
+        },
+        {
+          "title": "IPV6 Address",
+          "description": "Specify the IPv6 address of the host. Either IPv4 or IPv6 must be specified.",
+          "name": "ipv6_address",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the IPv6 address of the host. Either IPv4 or IPv6 must be specified."
+        },
+        {
+          "title": "Secondary Addresses",
+          "description": "Specify a comma-separated list of secondary IP addresses for the host.",
+          "name": "secondary_addresses",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify a comma-separated list of secondary IP addresses for the host."
+        },
+        {
+          "title": "Comment",
+          "description": "Add an optional comment to describe the host or its purpose.",
+          "name": "comment",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Add an optional comment to describe the host or its purpose."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Get All Hosts",
+      "operation": "get_all_hosts",
+      "category": "investigation",
+      "annotation": "get_all_hosts",
+      "description": "Retrieve hosts from the Forcepoint SMC server, optionally filtered by name or limited in number.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Host Name",
+          "description": "Specify the name of the host to retrieve. If left blank, all hosts will be returned.",
+          "name": "host_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the name of the host to retrieve. If left blank, all hosts will be returned."
+        },
+        {
+          "title": "Limit",
+          "description": "Specify the maximum number of hosts to retrieve. By default, it set as 50.",
+          "name": "limit",
+          "type": "integer",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the maximum number of hosts to retrieve. By default, it set as 50.",
+          "value": 50
+        },
+        {
+          "title": "Fetch All Results",
+          "description": "Enable this option to retrieve all hosts without applying a limit.",
+          "name": "all_results",
+          "type": "checkbox",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Enable this option to retrieve all hosts without applying a limit."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Update Host",
+      "operation": "update_host",
+      "category": "investigation",
+      "annotation": "update_host",
+      "description": "Update an existing host in the Forcepoint SMC server with new IP addresses, secondary addresses, or comments.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Host Name",
+          "description": "Specify the name of the host to update.",
+          "name": "host_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the host to update."
+        },
+        {
+          "title": "IPV4 Address",
+          "description": "Specify the updated IPv4 address for the host. Either IPv4 or IPv6 must be specified.",
+          "name": "address",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the updated IPv4 address for the host. Either IPv4 or IPv6 must be specified."
+        },
+        {
+          "title": "IPV6 Address",
+          "description": "Specify the updated IPv6 address for the host. Either IPv4 or IPv6 must be specified.",
+          "name": "ipv6_address",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the updated IPv6 address for the host. Either IPv4 or IPv6 must be specified."
+        },
+        {
+          "title": "Secondary Addresses",
+          "description": "Specify a comma-separated list of secondary IP addresses for the host",
+          "name": "secondary_addresses",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify a comma-separated list of secondary IP addresses for the host"
+        },
+        {
+          "title": "Comment",
+          "description": "Update or add an optional comment describing the host or its purpose.",
+          "name": "comment",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Update or add an optional comment describing the host or its purpose."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Delete Host",
+      "operation": "delete_host",
+      "category": "investigation",
+      "annotation": "delete_host",
+      "description": "Delete an existing host from the Forcepoint SMC server using its name.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Host Name",
+          "description": "Specify the name of the host to delete.",
+          "name": "host_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the host to delete."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Create Domain",
+      "operation": "create_domain",
+      "category": "investigation",
+      "annotation": "create_domain",
+      "description": "Create a new domain in the Forcepoint SMC server by specifying its name and an comment.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Domain Name",
+          "description": "Specify a unique name for the domain to be created.",
+          "name": "domain_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify a unique name for the domain to be created."
+        },
+        {
+          "title": "Comment",
+          "description": "Add an optional comment to describe the domain or its purpose.",
+          "name": "comment",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Add an optional comment to describe the domain or its purpose."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Get All Domains",
+      "operation": "get_all_domains",
+      "category": "investigation",
+      "annotation": "get_all_domains",
+      "description": "Retrieve domains from the Forcepoint SMC server, optionally filtered by name or limited in number.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Domain Name",
+          "description": "Specify the name of the domain to retrieve. If left blank, all domains will be returned.",
+          "name": "domain_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the name of the domain to retrieve. If left blank, all domains will be returned."
+        },
+        {
+          "title": "Limit",
+          "description": "Specify the maximum number of domains to retrieve. By default, it set as 50.",
+          "name": "limit",
+          "type": "integer",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the maximum number of domains to retrieve. By default, it set as 50.",
+          "value": 50
+        },
+        {
+          "title": "Fetch All Results",
+          "description": "Enable this option to retrieve all domains without applying a limit.",
+          "name": "all_results",
+          "type": "checkbox",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Enable this option to retrieve all domains without applying a limit."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Delete Domain",
+      "operation": "delete_domain",
+      "category": "investigation",
+      "annotation": "delete_domain",
+      "description": "Delete an existing domain from the Forcepoint SMC server using its name.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Domain Name",
+          "description": "Specify the name of the domain to delete.",
+          "name": "domain_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the domain to delete."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Create Firewall Policy",
+      "operation": "create_firewall_policy",
+      "category": "investigation",
+      "annotation": "create_firewall_policy",
+      "description": "Create a new firewall policy in the Forcepoint SMC server by specifying its name and an template.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Policy Name",
+          "description": "Specify a unique name for the firewall policy to be created.",
+          "name": "name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify a unique name for the firewall policy to be created."
+        },
+        {
+          "title": "Template",
+          "description": "Specify a template to use as a base for the new firewall policy.",
+          "name": "template",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify a template to use as a base for the new firewall policy."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Get All Policy Template",
+      "operation": "get_all_policy_template",
+      "category": "investigation",
+      "annotation": "get_all_policy_template",
+      "description": "Retrieve firewall policy templates from the Forcepoint SMC server, optionally limited in number.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Limit",
+          "description": "Specify the maximum number of policy templates to retrieve. By default, it set as 50.",
+          "name": "limit",
+          "type": "integer",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the maximum number of policy templates to retrieve. By default, it set as 50.",
+          "value": 50
+        },
+        {
+          "title": "Fetch All Results",
+          "description": "Enable this option to retrieve all policy templates without applying a limit.",
+          "name": "all_results",
+          "type": "checkbox",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Enable this option to retrieve all policy templates without applying a limit."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Get All Firewall Policy",
+      "operation": "get_all_firewall_policy",
+      "category": "investigation",
+      "annotation": "get_all_firewall_policy",
+      "description": "Retrieve all firewall policies from the Forcepoint SMC server, optionally limited in number.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Limit",
+          "description": "Specify the maximum number of firewall policies to retrieve. By default, it set as 50.",
+          "name": "limit",
+          "type": "integer",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the maximum number of firewall policies to retrieve. By default, it set as 50.",
+          "value": 50
+        },
+        {
+          "title": "Fetch All Results",
+          "description": "Enable this option to retrieve all firewall policies without applying a limit.",
+          "name": "all_results",
+          "type": "checkbox",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Enable this option to retrieve all firewall policies without applying a limit."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Delete Firewall Policy",
+      "operation": "delete_firewall_policy",
+      "category": "investigation",
+      "annotation": "delete_firewall_policy",
+      "description": "Delete an existing firewall policy from the Forcepoint SMC server using its name.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Policy Name",
+          "description": "Specify the name of the firewall policy to delete.",
+          "name": "policy_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the firewall policy to delete."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Create Rule",
+      "operation": "create_rule",
+      "category": "investigation",
+      "annotation": "create_rule",
+      "description": "Create a new firewall rule under a specified firewall policy in the Forcepoint SMC server.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Policy Name",
+          "description": "Specify the name of the firewall policy under which the rule will be created.",
+          "name": "policy_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the firewall policy under which the rule will be created."
+        },
+        {
+          "title": "Rule Name",
+          "description": "Specify a unique name for the new firewall rule.",
+          "name": "rule_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify a unique name for the new firewall rule."
+        },
+        {
+          "title": "IP Version",
+          "description": "Specify the IP version for the rule (V4 or V6).",
+          "name": "ip_version",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the IP version for the rule (V4 or V6)."
+        },
+        {
+          "title": "Source IPList",
+          "description": "Specify a comma-separated list of source IP for the rule.",
+          "name": "source_ip_list",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify a comma-separated list of source IP for the rule."
+        },
+        {
+          "title": "Source Host",
+          "description": "Specify a comma-separated list of source host for the rule.",
+          "name": "source_host",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify a comma-separated list of source host for the rule."
+        },
+        {
+          "title": "Source Domain",
+          "description": "Specify a comma-separated list of source domain for the rule.",
+          "name": "source_domain",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify a comma-separated list of source domain for the rule."
+        },
+        {
+          "title": "Destination IPList",
+          "description": "Specify a comma-separated list of destination IP for the rule.",
+          "name": "destination_ip_list",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify a comma-separated list of destination IP for the rule."
+        },
+        {
+          "title": "Destination Host",
+          "description": "Specify a comma-separated list of destination host for the rule.",
+          "name": "destination_host",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify a comma-separated list of destination host for the rule."
+        },
+        {
+          "title": "Destination Domain",
+          "description": "Specify a comma-separated list of destination domain for the rule.",
+          "name": "destination_domain",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify a comma-separated list of destination domain for the rule."
+        },
+        {
+          "title": "Action",
+          "description": "Specify the action for the rule, such as allow, continue, discard, refuse, enforce_vpn, apply_vpn, forward_vpn, blacklist, forced_next_hop.",
+          "name": "action",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the action for the rule, such as allow, continue, discard, refuse, enforce_vpn, apply_vpn, forward_vpn, blacklist, forced_next_hop."
+        },
+        {
+          "title": "Comment",
+          "description": "Add an optional comment to describe the purpose of the rule.",
+          "name": "comment",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Add an optional comment to describe the purpose of the rule."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Get All Rules",
+      "operation": "get_all_rules",
+      "category": "investigation",
+      "annotation": "get_all_rules",
+      "description": "Retrieve all firewall rules under a specified firewall policy from the Forcepoint SMC server.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Policy Name",
+          "description": "Specify the name of the firewall policy for which to retrieve rules.",
+          "name": "policy_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the firewall policy for which to retrieve rules."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Update Rule",
+      "operation": "update_rule",
+      "category": "investigation",
+      "annotation": "update_rule",
+      "description": "Update an existing firewall rule under a specified firewall policy in the Forcepoint SMC server. You can modify attributes like source/destination, action, IP version, and comments.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Policy Name",
+          "description": "Specify the name of the firewall policy containing the rule to update.",
+          "name": "policy_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the firewall policy containing the rule to update."
+        },
+        {
+          "title": "Rule Name",
+          "description": "Specify the name of the rule to update.",
+          "name": "rule_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the rule to update."
+        },
+        {
+          "title": "IP Version",
+          "description": "Specify the IP version for the rule (V4 or V6).",
+          "name": "ip_version",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the IP version for the rule (V4 or V6)."
+        },
+        {
+          "title": "Is Override",
+          "description": "Check this box to override existing rule settings with the updated values.",
+          "name": "is_override",
+          "type": "checkbox",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Check this box to override existing rule settings with the updated values."
+        },
+        {
+          "title": "Source IPList",
+          "description": "Specify the comma-separated list of source IP for the rule to update.",
+          "name": "source_ip_list",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the comma-separated list of source IP for the rule to update."
+        },
+        {
+          "title": "Source Host",
+          "description": "Specify the comma-separated list of source host for the rule to update.",
+          "name": "source_host",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the comma-separated list of source host for the rule to update."
+        },
+        {
+          "title": "Source Domain",
+          "description": "Specify the comma-separated list of source domain for the rule to update.",
+          "name": "source_domain",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the comma-separated list of source domain for the rule to update."
+        },
+        {
+          "title": "Destination IPList",
+          "description": "Specify the comma-separated list of destination IPList for the rule to update.",
+          "name": "destination_ip_list",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the comma-separated list of destination IPList for the rule to update."
+        },
+        {
+          "title": "Destination Host",
+          "description": "Specify the comma-separated list of destination host for the rule to update.",
+          "name": "destination_host",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the comma-separated list of destination host for the rule to update."
+        },
+        {
+          "title": "Destination Domain",
+          "description": "Specify the comma-separated list of destination domain for the rule to update.",
+          "name": "destination_domain",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the comma-separated list of destination domain for the rule to update."
+        },
+        {
+          "title": "Action",
+          "description": "Specify the action for the rule, such as allow, continue, discard, refuse, enforce_vpn, apply_vpn, forward_vpn, blacklist, forced_next_hop.",
+          "name": "action",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the action for the rule, such as allow, continue, discard, refuse, enforce_vpn, apply_vpn, forward_vpn, blacklist, forced_next_hop."
+        },
+        {
+          "title": "Comment",
+          "description": "Specify the comment describing the rule to update.",
+          "name": "comment",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the comment describing the rule to update."
+        }
+      ],
+      "output_schema": {}
+    },
+    {
+      "title": "Delete Rule",
+      "operation": "delete_rule",
+      "category": "investigation",
+      "annotation": "delete_rule",
+      "description": "Delete an existing firewall rule under a specified firewall policy from the Forcepoint SMC server.",
+      "visible": true,
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Policy Name",
+          "description": "Specify the name of the firewall policy containing the rule to delete.",
+          "name": "policy_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the firewall policy containing the rule to delete."
+        },
+        {
+          "title": "Rule Name",
+          "description": "Specify the name of the firewall rule to delete.",
+          "name": "rule_name",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": true,
+          "tooltip": "Specify the name of the firewall rule to delete."
+        },
+        {
+          "title": "IP Version",
+          "description": "Specify the IP version of the rule to delete (V4 or V6).",
+          "name": "ip_version",
+          "type": "text",
+          "visible": true,
+          "editable": true,
+          "required": false,
+          "tooltip": "Specify the IP version of the rule to delete (V4 or V6)."
+        }
+      ],
+      "output_schema": {}
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+fp-NGFW-SMC-python==1.0.32
+websocket-client==1.8.0
